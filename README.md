@@ -1,0 +1,1 @@
+# Repositorio do projeto Criando o Tabnews com IA.
