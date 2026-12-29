@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPAECE TutorAI – Língua Portuguesa</title>
+  <meta name="description" content="Plataforma adaptativa de preparação para o SPAECE com tutor de IA, trilha de aprendizagem e analytics de sessão." />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ================================================================
+     ONBOARDING OVERLAY
+     ================================================================ -->
+<div id="onboarding-overlay">
+  <div class="onboarding-card">
+
+    <!-- Logo -->
+    <div class="onboarding-logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="#388bfd" fill-opacity="0.15"/>
+        <path d="M18 8C12.477 8 8 12.477 8 18s4.477 10 10 10 10-4.477 10-10S23.523 8 18 8zm0 2a8 8 0 110 16A8 8 0 0118 10zm-1 4v5l4 2.5-1 1.73L15 20.5V14h2z" fill="#388bfd"/>
+      </svg>
+      <div>
+        <h1>SPAECE TutorAI</h1>
+        <span>Preparação Adaptativa</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Nome + Objetivo -->
+    <div class="onboarding-step" data-step="1">
+      <p class="step-title">Vamos começar? 👋</p>
+      <p class="step-subtitle">Conta um pouco sobre você para eu personalizar sua experiência.</p>
+
+      <div class="form-group">
+        <label class="form-label" for="ob-name">Como você se chama?</label>
+        <input
+          class="form-input"
+          id="ob-name"
+          type="text"
+          placeholder="Seu nome ou apelido"
+          maxlength="60"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Qual é o seu objetivo nesta sessão?</label>
+        <div class="radio-group">
+          <label class="radio-label" data-group="goal" data-value="prova">
+            <input type="radio" name="goal" value="prova" />
+            <span class="radio-icon">📋</span>
+            <span class="radio-text">
+              <strong>Preparar para a prova</strong>
+              <small>Foco em questões e estratégias do SPAECE</small>
+            </span>
+          </label>
+          <label class="radio-label" data-group="goal" data-value="revisao">
+            <input type="radio" name="goal" value="revisao" />
+            <span class="radio-icon">📚</span>
+            <span class="radio-text">
+              <strong>Revisar conteúdos</strong>
+              <small>Reforçar habilidades e conceitos de LP</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="ob-step1-next" disabled>Continuar →</button>
+    </div>
+
+    <!-- Step 2: Estilo de Comunicação -->
+    <div class="onboarding-step" data-step="2">
+      <p class="step-title">Como prefere aprender? 🎯</p>
+      <p class="step-subtitle">Escolha o estilo do tutor que mais combina com você.</p>
+
+      <div class="radio-group">
+        <label class="radio-label" data-group="style" data-value="encorajador">
+          <input type="radio" name="style" value="encorajador" />
+          <span class="radio-icon">🌟</span>
+          <span class="radio-text">
+            <strong>Encorajador</strong>
+            <small>Celebra seus acertos e te motiva nos desafios</small>
+          </span>
+        </label>
+        <label class="radio-label" data-group="style" data-value="amigavel">
+          <input type="radio" name="style" value="amigavel" />
+          <span class="radio-icon">😊</span>
+          <span class="radio-text">
+            <strong>Amigável</strong>
+            <small>Descontraído, como um colega que te explica de um jeito fácil</small>
+          </span>
+        </label>
+        <label class="radio-label" data-group="style" data-value="informativo">
+          <input type="radio" name="style" value="informativo" />
+          <span class="radio-icon">📖</span>
+          <span class="radio-text">
+            <strong>Informativo</strong>
+            <small>Direto e preciso, foca no conteúdo e nos conceitos</small>
+          </span>
+        </label>
+      </div>
+
+      <button class="btn-primary" id="ob-step2-next">Continuar →</button>
+    </div>
+
+    <!-- Step 3: Persona do Tutor -->
+    <div class="onboarding-step" data-step="3">
+      <p class="step-title">Escolha seu tutor 🧑‍🏫</p>
+      <p class="step-subtitle">Cada tutor tem uma personalidade e abordagem únicas.</p>
+
+      <div class="personas-grid">
+        <div class="persona-card" data-persona="scholar">
+          <div class="persona-avatar">🎓</div>
+          <div class="persona-name">O Estudioso</div>
+          <div class="persona-desc">Preciso e conceitual. Usa exemplos da literatura.</div>
+        </div>
+        <div class="persona-card" data-persona="mentor">
+          <div class="persona-avatar">🧑‍🏫</div>
+          <div class="persona-name">O Mentor</div>
+          <div class="persona-desc">Guia com perguntas. Te ajuda a pensar sozinho.</div>
+        </div>
+        <div class="persona-card" data-persona="coach">
+          <div class="persona-avatar">⚡</div>
+          <div class="persona-name">O Coach</div>
+          <div class="persona-desc">Dinâmico e prático. Foca em gabaritar a prova.</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="ob-step3-start">Começar Preparação 🚀</button>
+    </div>
+
+    <!-- Dots de progresso -->
+    <div class="step-progress" id="step-dots"></div>
+
+  </div><!-- .onboarding-card -->
+</div><!-- #onboarding-overlay -->
+
+
+<!-- ================================================================
+     APP SHELL (3 colunas)
+     ================================================================ -->
+<div id="app" role="main">
+
+  <!-- ── Sidebar: Trilha de Aprendizagem ──────────────────────── -->
+  <aside class="app-sidebar" aria-label="Trilha de Aprendizagem">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">📚</span>
+      <div>
+        <div class="sidebar-brand">SPAECE TutorAI
+          <small>Língua Portuguesa · 3ª Série EM</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-title">Trilha de Aprendizagem</div>
+
+    <div class="learning-path" id="learning-path-list" role="list" aria-label="Questões da trilha">
+      <!-- Preenchido dinamicamente pelo quiz.js -->
+    </div>
+  </aside>
+
+  <!-- ── Header ───────────────────────────────────────────────── -->
+  <header class="app-header" role="banner">
+    <div>
+      <div class="header-title" id="header-title">Carregando...</div>
+      <div class="header-subtitle">Simulado 01 · Língua Portuguesa</div>
+    </div>
+    <div class="header-actions">
+      <span class="badge" id="header-session-badge">Sessão ativa</span>
+      <span class="badge green" id="header-progress-badge">0/10</span>
+    </div>
+  </header>
+
+  <!-- ── Área Central ─────────────────────────────────────────── -->
+  <section class="app-main" aria-label="Área principal">
+
+    <!-- Tabs -->
+    <nav class="main-tabs" role="tablist" aria-label="Modos de estudo">
+      <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="true">
+        <span>📝</span> Quiz Adaptativo
+      </button>
+      <button class="tab-btn" data-tab="chat" role="tab" aria-selected="false">
+        <span>💬</span> Tutor IA
+      </button>
+    </nav>
+
+    <!-- ─ Painel Quiz ───────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-quiz" role="tabpanel">
+
+      <!-- Questão (conteúdo) -->
+      <div class="quiz-container" id="quiz-content">
+
+        <!-- Cabeçalho da questão -->
+        <div class="question-header">
+          <span class="question-num" id="quiz-q-num">Questão 1 de 10</span>
+          <span class="descriptor-badge" id="quiz-descriptor" title="">D1</span>
+        </div>
+
+        <!-- Texto-base -->
+        <div class="question-base" id="quiz-text-base-wrap">
+          <p id="quiz-text-base"></p>
+          <span class="source" id="quiz-source"></span>
+        </div>
+
+        <!-- Enunciado -->
+        <p class="question-stem" id="quiz-stem"></p>
+
+        <!-- Alternativas -->
+        <div class="alternatives" id="quiz-alternatives" role="group" aria-label="Alternativas da questão"></div>
+
+        <!-- Feedback -->
+        <div class="quiz-feedback" id="quiz-feedback" role="alert" aria-live="polite"></div>
+
+      </div><!-- #quiz-content -->
+
+      <!-- Tela de conclusão -->
+      <div class="quiz-complete" id="quiz-complete" aria-live="polite">
+        <div class="complete-icon">🎉</div>
+        <div class="score-ring">
+          <span class="score-num" id="final-score-num">—</span>
+          <span class="score-label">acertos</span>
+        </div>
+        <h2 class="complete-title">Simulado Concluído!</h2>
+        <p class="complete-subtitle" id="final-correct-text">Parabéns pela dedicação! Confira suas métricas no painel ao lado.</p>
+        <button class="btn-action btn-next" onclick="location.reload()">Reiniciar Sessão 🔄</button>
+      </div>
+
+      <!-- Barra de ações -->
+      <div class="quiz-actions" id="quiz-actions-bar">
+        <button class="btn-action btn-ask" id="btn-ask-tutor" title="Perguntar ao tutor">
+          💬 Pedir ajuda ao tutor
+        </button>
+        <button class="btn-action btn-next" id="btn-confirm-q">
+          Confirmar resposta ✓
+        </button>
+        <div class="question-nav">
+          <span id="quiz-nav-label">1 / 10</span>
+          <button class="btn-action btn-next" id="btn-next-q" disabled>
+            Próxima →
+          </button>
+        </div>
+      </div>
+
+    </div><!-- #panel-quiz -->
+
+    <!-- ─ Painel Chat ────────────────────────────────────────── -->
+    <div class="tab-panel" id="panel-chat" role="tabpanel">
+      <div class="chat-container">
+
+        <!-- Banner de API Key -->
+        <div id="api-key-banner" class="api-key-banner" role="complementary" aria-label="Configuração de API Key">
+          <span id="api-banner-text">⚠ Insira sua API Key da OpenAI para ativar o tutor de IA</span>
+          <input
+            type="password"
+            id="api-key-input"
+            class="api-key-input"
+            placeholder="sk-... (sua chave OpenAI)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="API Key da OpenAI"
+          />
+          <button class="btn-connect" id="btn-connect-api" aria-label="Conectar API Key">Conectar</button>
+        </div>
+
+        <!-- Mensagens -->
+        <div class="messages-area" id="messages-area" role="log" aria-live="polite" aria-label="Conversa com o tutor"></div>
+
+        <!-- Input -->
+        <div class="chat-input-area">
+          <textarea
+            class="chat-textarea"
+            id="chat-input"
+            placeholder="Faça uma pergunta sobre a questão atual... (Enter para enviar)"
+            rows="1"
+            aria-label="Mensagem para o tutor"
+            maxlength="2000"
+          ></textarea>
+          <button class="btn-send" id="btn-send-chat" aria-label="Enviar mensagem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+
+      </div><!-- .chat-container -->
+    </div><!-- #panel-chat -->
+
+  </section><!-- .app-main -->
+
+  <!-- ── Painel Direito: Estudante + Analytics ─────────────────── -->
+  <aside class="app-panel" aria-label="Perfil e Analytics">
+    <div class="panel-scroll">
+
+      <!-- Perfil -->
+      <div class="panel-section">
+        <div class="panel-section-title">Perfil do Estudante</div>
+        <div class="student-profile">
+          <div class="student-avatar-wrap">
+            <div class="student-avatar" id="student-avatar">👤</div>
+            <div class="student-status-dot" title="Online"></div>
+          </div>
+          <div class="student-name" id="student-name-panel">—</div>
+          <div class="student-meta" id="student-goal-panel">—</div>
+          <span class="persona-chip" id="student-persona-chip">—</span>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="panel-section">
+        <div class="panel-section-title">Métricas da Sessão</div>
+
+        <div class="analytics-grid">
+          <div class="analytics-card accent-blue">
+            <div class="analytics-value" id="stat-answered">0</div>
+            <div class="analytics-label">Questões respondidas</div>
+          </div>
+          <div class="analytics-card accent-green">
+            <div class="analytics-value" id="stat-accuracy">0%</div>
+            <div class="analytics-label">Taxa de acerto</div>
+          </div>
+          <div class="analytics-card accent-yellow">
+            <div class="analytics-value" id="stat-avg-time">0s</div>
+            <div class="analytics-label">Tempo médio/questão</div>
+          </div>
+          <div class="analytics-card accent-purple">
+            <div class="analytics-value" id="stat-session">0min</div>
+            <div class="analytics-label">Tempo de sessão</div>
+          </div>
+        </div>
+
+        <!-- Progresso geral -->
+        <div class="progress-bar-wrap" style="margin-top:1rem;">
+          <div class="progress-label">
+            <span>Progresso no Simulado</span>
+            <span id="progress-pct">0/10</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Engajamento -->
+        <div style="margin-top:1rem;">
+          <div class="progress-label">
+            <span>Engajamento</span>
+            <span id="engagement-label">Baixo</span>
+          </div>
+          <div class="engagement-row" id="engagement-dots"></div>
+        </div>
+
+      </div><!-- Analytics section -->
+
+      <!-- Dica pedagógica -->
+      <div class="panel-section">
+        <div class="panel-section-title">💡 Dica do SPAECE</div>
+        <p style="font-size:var(--text-xs);color:var(--text-secondary);line-height:1.6;">
+          Leia o texto-base com atenção antes de responder. Os descritores indicam a habilidade que a questão avalia — identifique palavras-chave no enunciado para saber exatamente o que está sendo pedido.
+        </p>
+      </div>
+
+    </div><!-- .panel-scroll -->
+  </aside><!-- .app-panel -->
+
+</div><!-- #app -->
+
+<!-- Entry Point (ES Modules) -->
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
